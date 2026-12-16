@@ -17,8 +17,8 @@
     "test:site": "node scripts/check-site.mjs",
     "test:interactions": "node scripts/check-interactions.mjs",
     "screenshots": "node scripts/screenshots.mjs",
-    "deploy": "bun run build && wrangler deploy",
-    "deploy:dry-run": "bun run build && wrangler deploy --dry-run"
+    "deploy": "bun run build && cf deploy ./dist",
+    "deploy:dry-run": "bun run build && cf deploy ./dist --dry-run"
   },
   "overrides": {
     "css-what": "^8.1.0"
@@ -35,6 +35,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "cf": "1.1.0",
     "lighthouse": "^13.8.0",
     "playwright": "^1.66.0",
     "typescript": "5.9.3",

@@ -2,9 +2,26 @@
 
 Deze site is een volledig statische build (`dist/`) die draait op **Cloudflare Workers Static Assets**. Er is geen Worker-script, geen database en geen serverruntime: Static Assets serveert de bestanden rechtstreeks vanaf het edge-netwerk. `public/_headers` en `public/_redirects` worden door Cloudflare uitgelezen en meegenomen in de upload.
 
-## 1. Eenmalige koppeling met GitHub
+## Snel deployen (cf CLI)
 
-De workflow staat klaar als `docs/deploy-workflow.yml`. Activeer hem eenmalig (de huidige GitHub-token mist de `workflow`-scope, dus GitHub weigert een push naar `.github/workflows/`):
+De site is gedeployed met de **Cloudflare CLI (`cf`)**:
+
+```bash
+cf auth login          # eenmalig; of gebruik CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID
+bun run build
+cf deploy ./dist       # of: bun run deploy (build + deploy)
+```
+
+`bun run deploy:dry-run` bouwt en controleert de upload zonder iets live te zetten.
+
+- **`cloudflare.config.ts`** (in de root) is de cf-configuratie: Worker-naam `voertuigservice-pekela`, `compatibilityDate`, `htmlHandling: "auto-trailing-slash"` en `notFoundHandling: "404-page"`. Die laatste zorgt dat onbekende paden HTTP 404 met de eigen `404.html` teruggeven. Zonder dit bestand maakt `cf deploy ./dist` wel een assets-only Worker aan, maar valt het terug op een lege 404-response.
+- **`cf deploy ./dist`** uploadt de bestaande Astro-build rechtstreeks (prebuilt static assets). De build zelf blijft gewone `astro build`; er is geen Cloudflare-adapter of Worker-runtime nodig.
+- **`wrangler.jsonc`** blijft in de repo voor lokale pariteitstests met `wrangler dev` (dezelfde `_headers`/`_redirects`/404-afhandeling als productie).
+- De Worker draait na de eerste deploy op `https://voertuigservice-pekela.alfredwesterveld.workers.dev` (zolang er geen eigen domein is gekoppeld).
+
+## 1. Eenmalige koppeling met GitHub Actions
+
+De workflow staat klaar als `docs/deploy-workflow.yml`. Activeer hem eenmalig (de GitHub-token waarmee de repo is aangemaakt mist de `workflow`-scope, dus GitHub weigert een push naar `.github/workflows/`):
 
 ```bash
 gh auth refresh -h github.com -s workflow
@@ -21,7 +38,7 @@ Daarna draait de workflow bij elke push en pull request:
 2. `bun audit`
 3. `bun run check`
 4. `bun run build`
-5. Alleen bij een push naar `main` én als beide secrets bestaan: `wrangler deploy`.
+5. Alleen bij een push naar `main` én als beide secrets bestaan: `bunx cf deploy ./dist`.
 
 Voeg in de GitHub-repository twee **Actions secrets** toe (Settings → Secrets and variables → Actions):
 
@@ -37,20 +54,15 @@ Voeg in de GitHub-repository twee **Actions secrets** toe (Settings → Secrets 
 - Gebruik bij voorkeur een token dat beperkt is tot dit ene account.
 - Draai het token periodiek en verwijder het als het niet meer nodig is. Zet nooit een token in de repository of in `.env`-bestanden die gecommit worden.
 
-Zonder secrets slaagt de workflow wel (check + build), maar wordt de deploy-stap overgeslagen. Handmatig deployen vanaf een machine met Node 22+ en Bun:
+Zonder secrets slaagt de workflow wel (check + build), maar wordt de deploy-stap overgeslagen. Lokaal deployen met een API-token kan ook:
 
 ```bash
-bun install
+export CLOUDFLARE_API_TOKEN=...
+export CLOUDFLARE_ACCOUNT_ID=...
 bun run deploy
-# of eerst de build controleren zonder te uploaden:
-bun run deploy:dry-run
 ```
 
-`bun run deploy` gebruikt `wrangler.jsonc` en vraagt om `wrangler login` of gebruikt `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` uit de omgeving.
-
 ## 2. Eigen domein koppelen (www.voertuigservice.nl)
-
-De Worker heet `voertuigservice-pekela` en draait na de eerste deploy op `https://voertuigservice-pekela.<subdomein>.workers.dev`.
 
 1. Cloudflare dashboard → **Workers & Pages** → `voertuigservice-pekela` → **Settings → Domains & Routes → Add → Custom domain**.
 2. Voeg `www.voertuigservice.nl` toe. Cloudflare maakt automatisch het DNS-record aan en regelt het TLS-certificaat.
@@ -62,6 +74,7 @@ De Worker heet `voertuigservice-pekela` en draait na de eerste deploy op `https:
 curl -sI https://www.voertuigservice.nl/ | grep -iE 'HTTP/|content-security|strict-transport|x-frame|x-content-type|referrer-policy|permissions-policy|cache-control'
 curl -sI http://www.voertuigservice.nl/apk.html   # verwacht: 301 → https://www.voertuigservice.nl/apk/
 curl -sI https://www.voertuigservice.nl/downloads/grote-beurt-checklist.pdf
+curl -s -o /dev/null -w '%{http_code}\n' https://www.voertuigservice.nl/bestaat-niet   # verwacht: 404
 ```
 
 ## 3. TLS, HSTS en domeinbeveiliging
@@ -76,13 +89,13 @@ De Worker stuurt zelf al HSTS, een strikte CSP en overige security headers (zie 
 - **DDoS:** staat automatisch aan op Cloudflare.
 - **Rate limiting / Turnstile:** niet nodig zolang er geen formulieren, login of API zijn. Voeg die niet toe zonder ook server-side validatie en botbescherming te regelen.
 
-> Deze zoned-instellingen kunnen niet vanuit de repository worden beheerd zonder een zone-scoped API-token; doe ze via het dashboard of via een aparte IaC-configuratie.
+> Deze zone-instellingen kunnen niet vanuit de repository worden beheerd zonder een zone-scoped API-token; doe ze via het dashboard of via een aparte IaC-configuratie.
 
 ## 4. Security headers en CSP
 
 `public/_headers` wordt bij de build naar `dist/_headers` gekopieerd en door Workers Static Assets op elke response toegepast:
 
-- **Content-Security-Policy:** alles alleen van de eigen origin (`default-src 'self'`), geen inline scripts/styles, geen frames, geen objecten. fonts, afbeeldingen en styles komen uitsluitend vanaf de eigen site.
+- **Content-Security-Policy:** alles alleen van de eigen origin (`default-src 'self'`), geen inline scripts/styles, geen frames, geen objecten. Fonts, afbeeldingen en styles komen uitsluitend vanaf de eigen site.
 - **Strict-Transport-Security:** 1 jaar, inclusief subdomeinen (geen preload).
 - **X-Content-Type-Options: nosniff**, **X-Frame-Options: DENY**, **Referrer-Policy: strict-origin-when-cross-origin**, **Permissions-Policy** (camera, microfoon, locatie, betalingen enz. uit), **Cross-Origin-Opener-Policy: same-origin**, **Cross-Origin-Resource-Policy: same-origin**.
 - **Caching:** `/_astro/*` (content-hashed) één jaar immutable; HTML houdt de Cloudflare-standaard `must-revalidate`; `/downloads/*` 24 uur.
@@ -110,20 +123,17 @@ Gebruik in Astro-componenten gewone `<script>`-blokken (Astro bundelt die naar `
 | `/ruitschade.html` | `/ruitschade/` |
 | `/contact.html` | `/contact/` |
 
-Onbekende paden krijgen `404.html` met HTTP-status 404 (`not_found_handling: "404-page"`).
+Onbekende paden krijgen `404.html` met HTTP-status 404 dankzij `notFoundHandling: "404-page"` in `cloudflare.config.ts` (en `wrangler.jsonc` voor lokale dev).
 
 ## 6. Rollback en controle
 
-```bash
-bunx wrangler deployments list
-bunx wrangler rollback [deployment-id]
-```
+Een eerdere versie terugzetten gaat via het Cloudflare dashboard (Workers & Pages → `voertuigservice-pekela` → Deployments → gewenste versie → Rollback). Op de command line kun je de huidige versies en deployments bekijken met `cf workers versions list` en `cf workers deployments list` en een specifieke versie opnieuw deployen met `cf workers versions deploy <version-id>` (zie `cf workers versions --help`).
 
 Na elke deploy lokaal of in CI controleren:
 
 ```bash
 bun run verify            # astro check + build
-bun run deploy:dry-run    # bouwt en toont wat wrangler zou uploaden
+bun run deploy:dry-run    # bouwt en toont wat cf zou uploaden
 ```
 
 En lokaal met dezelfde headers/redirects als productie:
@@ -135,4 +145,11 @@ bunx wrangler dev --port 8788 --ip 127.0.0.1 --local
 bun run test:site
 bun run test:interactions
 bun run screenshots
+```
+
+Of rechtstreeks tegen de live workers.dev-omgeving:
+
+```bash
+BASE_URL=https://voertuigservice-pekela.alfredwesterveld.workers.dev bun run test:site
+BASE_URL=https://voertuigservice-pekela.alfredwesterveld.workers.dev bun run test:interactions
 ```

@@ -2,7 +2,9 @@
 
 Moderne, snelle en toegankelijke heraanmaak van [voertuigservice.nl](http://www.voertuigservice.nl/): de onafhankelijke garage in Oude Pekela voor reparatie en onderhoud van alle merken voertuigen.
 
-Gebouwd als volledig statische site met **Astro 7**, **Tailwind CSS 4** en **TypeScript**, bedoeld voor **Cloudflare Workers Static Assets**.
+Gebouwd als volledig statische site met **Astro 7**, **Tailwind CSS 4** en **TypeScript**, gedeployed op **Cloudflare Workers Static Assets** met de **Cloudflare CLI (`cf`)**.
+
+**Live (workers.dev):** https://voertuigservice-pekela.alfredwesterveld.workers.dev
 
 ## Wat zit erin
 
@@ -36,7 +38,7 @@ Gebouwd als volledig statische site met **Astro 7**, **Tailwind CSS 4** en **Typ
 | Fonts | Fontsource: Barlow Condensed 600/700/800 + 800 italic, Inter Variable |
 | Beeld | `astro:assets` → responsive WebP |
 | Package manager | Bun 1.4.x |
-| Hosting | Cloudflare Workers Static Assets via Wrangler 4 |
+| Hosting | Cloudflare Workers Static Assets via `cf` CLI 1.1 (Wrangler voor lokale dev) |
 | Tests | Playwright (screenshots + interacties), Lighthouse CLI, Node-scripts |
 
 ## Vereisten
@@ -106,13 +108,20 @@ CHROME_PATH=/pad/naar/chrome bunx lighthouse http://127.0.0.1:8788/ \
 ├── docs/DEPLOYMENT.md           # Cloudflare-deploy, custom domain, security-checklist
 ├── docs/deploy-workflow.yml     # GitHub Actions workflow (CI + deploy); nog te activeren
 ├── astro.config.mjs
-├── wrangler.jsonc
+├── cloudflare.config.ts         # cf-config: Worker-naam, 404-afhandeling, trailing slashes
+├── wrangler.jsonc               # lokale dev-pariteit (wrangler dev)
 └── .github/dependabot.yml       # wekelijkse dependency- en Actions-updates
 ```
 
 ## Deployen
 
-De repository is voorbereid op **Cloudflare Workers Static Assets** (`wrangler.jsonc`) met een GitHub Actions-workflow.
+De site draait op **Cloudflare Workers Static Assets** en wordt gedeployed met de **Cloudflare CLI (`cf`)**. `cloudflare.config.ts` bevat de Worker-configuratie (naam `voertuigservice-pekela`, `notFoundHandling: "404-page"`); `cf deploy ./dist` uploadt de Astro-build rechtstreeks.
+
+```bash
+cf auth login            # eenmalig, of gebruik CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID
+bun run deploy           # astro build + cf deploy ./dist
+bun run deploy:dry-run   # bouwen en tonen wat geüpload zou worden
+```
 
 > **Workflow nog activeren:** de workflow staat klaar als [`docs/deploy-workflow.yml`](docs/deploy-workflow.yml). De GitHub-token waarmee deze repo is aangemaakt mist de `workflow`-scope, waardoor GitHub een push van `.github/workflows/*` weigert. Activeer hem eenmalig met:
 >
@@ -128,9 +137,9 @@ De repository is voorbereid op **Cloudflare Workers Static Assets** (`wrangler.j
 1. Maak in de GitHub-repo twee Actions secrets aan:
    - `CLOUDFLARE_API_TOKEN` — API-token met *Account → Workers Scripts → Edit* (en *Account Settings → Read*)
    - `CLOUDFLARE_ACCOUNT_ID`
-2. Push naar `main`. De workflow draait `bun install --frozen-lockfile`, `bun audit`, `bun run check`, `bun run build` en deployt daarna met `cloudflare/wrangler-action` (gepind op een commit-SHA).
+2. Push naar `main`. De workflow draait `bun install --frozen-lockfile`, `bun audit`, `bun run check`, `bun run build` en deployt daarna met `bunx cf deploy ./dist`.
 3. Zonder secrets slaagt de workflow wel, maar wordt alleen gebouwd en niet gedeployd.
-4. Handmatig deployen kan altijd: `bun run deploy` (vraagt om `wrangler login` of gebruikt de twee omgevingsvariabelen).
+4. Handmatig deployen kan altijd: `bun run deploy` (vraagt om `cf auth login` of gebruikt `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`).
 
 Koppel daarna het eigen domein, TLS, HSTS en WAF in Cloudflare volgens [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). De site gebruikt `https://www.voertuigservice.nl` als canonieke URL voor sitemap/canonical/OG.
 
