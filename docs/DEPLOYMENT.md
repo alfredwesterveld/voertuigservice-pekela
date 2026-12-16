@@ -4,7 +4,18 @@ Deze site is een volledig statische build (`dist/`) die draait op **Cloudflare W
 
 ## 1. Eenmalige koppeling met GitHub
 
-De workflow in `.github/workflows/deploy.yml` draait bij elke push en pull request:
+De workflow staat klaar als `docs/deploy-workflow.yml`. Activeer hem eenmalig (de huidige GitHub-token mist de `workflow`-scope, dus GitHub weigert een push naar `.github/workflows/`):
+
+```bash
+gh auth refresh -h github.com -s workflow
+mkdir -p .github/workflows
+git mv docs/deploy-workflow.yml .github/workflows/deploy.yml
+git commit -m "Enable CI & Cloudflare deploy workflow" && git push
+```
+
+Of maak `.github/workflows/deploy.yml` handmatig aan in de GitHub-webinterface en plak de inhoud van `docs/deploy-workflow.yml`.
+
+Daarna draait de workflow bij elke push en pull request:
 
 1. `bun install --frozen-lockfile`
 2. `bun audit`

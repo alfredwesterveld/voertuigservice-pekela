@@ -104,21 +104,33 @@ CHROME_PATH=/pad/naar/chrome bunx lighthouse http://127.0.0.1:8788/ \
 │   ├── pages/                   # alle routes
 │   └── styles/global.css        # Tailwind-thema, component-classes, reveal-CSS
 ├── docs/DEPLOYMENT.md           # Cloudflare-deploy, custom domain, security-checklist
+├── docs/deploy-workflow.yml     # GitHub Actions workflow (CI + deploy); nog te activeren
 ├── astro.config.mjs
 ├── wrangler.jsonc
-└── .github/workflows/deploy.yml # CI (check/build) + deploy bij push naar main
+└── .github/dependabot.yml       # wekelijkse dependency- en Actions-updates
 ```
 
 ## Deployen
 
 De repository is voorbereid op **Cloudflare Workers Static Assets** (`wrangler.jsonc`) met een GitHub Actions-workflow.
 
+> **Workflow nog activeren:** de workflow staat klaar als [`docs/deploy-workflow.yml`](docs/deploy-workflow.yml). De GitHub-token waarmee deze repo is aangemaakt mist de `workflow`-scope, waardoor GitHub een push van `.github/workflows/*` weigert. Activeer hem eenmalig met:
+>
+> ```bash
+> gh auth refresh -h github.com -s workflow
+> mkdir -p .github/workflows
+> git mv docs/deploy-workflow.yml .github/workflows/deploy.yml
+> git commit -m "Enable CI & Cloudflare deploy workflow" && git push
+> ```
+>
+> Of maak in de GitHub-webinterface `.github/workflows/deploy.yml` aan en plak de inhoud van `docs/deploy-workflow.yml`.
+
 1. Maak in de GitHub-repo twee Actions secrets aan:
    - `CLOUDFLARE_API_TOKEN` — API-token met *Account → Workers Scripts → Edit* (en *Account Settings → Read*)
    - `CLOUDFLARE_ACCOUNT_ID`
 2. Push naar `main`. De workflow draait `bun install --frozen-lockfile`, `bun audit`, `bun run check`, `bun run build` en deployt daarna met `cloudflare/wrangler-action` (gepind op een commit-SHA).
 3. Zonder secrets slaagt de workflow wel, maar wordt alleen gebouwd en niet gedeployd.
-4. Handmatig deployen: `bun run deploy` (vraagt om `wrangler login` of gebruikt de twee omgevingsvariabelen).
+4. Handmatig deployen kan altijd: `bun run deploy` (vraagt om `wrangler login` of gebruikt de twee omgevingsvariabelen).
 
 Koppel daarna het eigen domein, TLS, HSTS en WAF in Cloudflare volgens [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). De site gebruikt `https://www.voertuigservice.nl` als canonieke URL voor sitemap/canonical/OG.
 
