@@ -20,9 +20,10 @@ bun-debug.log*
 .dev.vars
 .dev.vars.*
 
-# cloudflare / wrangler local state
+# cloudflare / wrangler / cf local state
 .wrangler/
 .wrangler*
+.cloudflare/
 
 # test & audit output
 screenshots/
