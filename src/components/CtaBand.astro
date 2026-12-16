@@ -1,0 +1,43 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+}
+const {
+  eyebrow = 'Even sparren?',
+  title = 'Twijfel je? Neem gerust contact met ons op.',
+  lead = 'Bel ons, mail ons of kom langs in Oude Pekela. We denken graag met je mee.',
+} = Astro.props;
+
+const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Contact via website')}`;
+---
+
+<section class="wrap py-16 sm:py-20 lg:py-24">
+  <div class="reveal relative isolate overflow-hidden rounded-[2rem] bg-carbon-950 px-6 py-12 text-white shadow-lift sm:px-12 sm:py-16 lg:px-16 lg:py-20">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-signal-600/25 blur-[110px]"></div>
+      <div class="checker absolute -bottom-6 right-6 h-44 w-56 rotate-[-8deg] text-white/[0.06]"></div>
+      <div class="absolute right-0 top-0 h-1 w-40 bg-signal-600 sm:w-64"></div>
+    </div>
+
+    <div class="max-w-3xl">
+      <p class="eyebrow text-signal-400">{eyebrow}</p>
+      <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">{title}</h2>
+      <p class="mt-5 max-w-xl text-base leading-7 text-white/65">{lead}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={site.phone.href} class="btn btn-primary">
+          <Icon name="lucide:phone" size={16} />
+          Bel {site.phone.display}
+        </a>
+        <a href={mailHref} class="btn btn-outline-light">
+          <Icon name="lucide:mail" size={16} />
+          Mail ons
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

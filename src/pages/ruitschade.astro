@@ -1,0 +1,118 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const cards = [
+  {
+    icon: 'lucide:handshake',
+    title: 'Lokale samenwerking',
+    text: 'Voor ruitschadegevallen werken wij samen met een lokale ondernemer in ruitschade. Mét de service die je van ons gewend bent.',
+  },
+  {
+    icon: 'lucide:key-round',
+    title: 'Alleen auto en groene kaart',
+    text: 'Wij regelen alles voor je. Je hebt alleen de auto en de groene kaart nodig.',
+  },
+  {
+    icon: 'lucide:truck',
+    title: 'Ophalen en brengen',
+    text: 'We kunnen de auto voor je halen en brengen, zoals je van ons gewend bent.',
+  },
+];
+---
+
+<BaseLayout
+  title="Ruitschade | Voertuigservice Pekela"
+  description="Ruitschade of ster-reparatie? Voertuigservice Pekela bemiddelt in glasschade en regelt alles voor je, samen met een lokale ondernemer. Je hebt alleen je auto en de groene kaart nodig."
+>
+  <PageHero
+    eyebrow="Diensten"
+    title="Ruitschade"
+    lead="Wij bemiddelen nu ook in glasschade (ruitschade en ster-reparatie). Wij regelen alles voor je, met de service die je van ons gewend bent."
+  />
+
+  <section class="wrap py-16 sm:py-20 lg:py-28">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-6">
+        <p class="eyebrow text-signal-700">Glas- en sterreparatie</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          Schade aan je ruit? <span class="text-signal-600">Wij pakken het op.</span>
+        </h2>
+        <div class="prose-garage mt-6 max-w-xl">
+          <p>
+            Wij bemiddelen nu ook in glasschade (ruitschade en ster-reparatie). We werken samen met een lokale ondernemer
+            in ruitschadegevallen. Mét de service die je van ons gewend bent.
+          </p>
+          <p>
+            Wij regelen alles voor je; je hebt alleen de auto en de groene kaart nodig. We kunnen de auto ook voor je
+            halen en brengen, zoals je van ons gewend bent.
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/contact/" class="btn btn-primary btn-sm">
+            Neem contact op
+            <Icon name="lucide:arrow-right" size={15} />
+          </a>
+          <a href="/wat-doen-wij/" class="btn btn-outline-dark btn-sm">Alle werkzaamheden</a>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-6">
+        <div class="relative isolate overflow-hidden rounded-[2rem] bg-carbon-950 p-8 text-white shadow-lift sm:p-12">
+          <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+            <div class="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-signal-600/25 blur-[100px]"></div>
+            <div class="checker absolute -bottom-6 right-6 h-36 w-52 rotate-[-8deg] text-white/[0.06]"></div>
+          </div>
+
+          <svg viewBox="0 0 200 200" class="h-40 w-40 text-white/80 sm:h-48 sm:w-48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="100" cy="100" r="7" fill="currentColor" stroke="none" />
+            <circle cx="100" cy="100" r="22" stroke-opacity="0.5" />
+            <circle cx="100" cy="100" r="38" stroke-opacity="0.25" stroke-dasharray="5 9" />
+            <path d="M100 93V18M107 100h78M100 107v80M93 100H20M96 94 44 44M104 94l54-54M106 106l46 48M94 106 46 156" />
+            <path d="M100 93l14-15M107 100l17 4M100 107l-12 16M93 100l-16-3" stroke="#ff3b3b" stroke-width="3" />
+          </svg>
+
+          <div class="mt-8">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signal-400">Goed om te weten</p>
+            <p class="font-display mt-3 max-w-md text-4xl font-bold uppercase leading-[0.95] sm:text-5xl">
+              Alleen je auto en de groene kaart nodig.
+            </p>
+            <p class="mt-4 max-w-md text-[15px] leading-7 text-white/60">
+              Wij stemmen af met onze lokale partner en houden je op de hoogte. Ophalen en brengen kan in overleg.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-carbon-900/[0.06] bg-bone-100 py-16 sm:py-20 lg:py-24">
+    <div class="wrap">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow text-signal-700">Service bij ruitschade</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl">Wij regelen het <span class="text-signal-600">van A tot Z.</span></h2>
+      </div>
+      <div class="mt-11 grid gap-5 md:grid-cols-3">
+        {
+          cards.map((card) => (
+            <article class="reveal flex flex-col rounded-2xl border border-carbon-900/[0.07] bg-bone-50 p-7 shadow-card">
+              <span class="icon-tile">
+                <Icon name={card.icon} size={22} />
+              </span>
+              <h3 class="display mt-6 text-[1.9rem] leading-none">{card.title}</h3>
+              <p class="mt-3 text-[14.5px] leading-7 text-carbon-600">{card.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Ruitschade melden?"
+    title="Neem gerust contact met ons op."
+    lead="Vertel ons wat er aan de hand is. Wij bespreken de mogelijkheden en regelen de rest voor je."
+  />
+</BaseLayout>

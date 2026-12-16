@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Voertuigservice Pekela">
+  <defs>
+    <clipPath id="round">
+      <rect width="64" height="64" rx="15"/>
+    </clipPath>
+    <pattern id="checker" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="transparent"/>
+      <rect width="5" height="5" fill="#ffffff" fill-opacity="0.9"/>
+      <rect x="5" y="5" width="5" height="5" fill="#ffffff" fill-opacity="0.9"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="64" height="64" fill="#c4070c"/>
+    <rect y="51" width="64" height="13" fill="url(#checker)"/>
+    <rect x="0.5" y="0.5" width="63" height="63" rx="14.5" fill="none" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="32" y="40" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="31" letter-spacing="-1.5" fill="#ffffff">VS</text>
+  </g>
+</svg>

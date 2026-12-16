@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --color-carbon-950: #070708;
+  --color-carbon-900: #0c0c0e;
+  --color-carbon-850: #111114;
+  --color-carbon-800: #17171b;
+  --color-carbon-700: #232329;
+  --color-carbon-600: #34343c;
+  --color-carbon-500: #5d5d66;
+
+  --color-bone-50: #faf8f4;
+  --color-bone-100: #f3f0e9;
+  --color-bone-200: #e7e2d7;
+  --color-bone-300: #d4cdbe;
+  --color-bone-400: #a9a294;
+  --color-bone-500: #7c766b;
+
+  --color-signal-400: #ff3b3b;
+  --color-signal-500: #e30b10;
+  --color-signal-600: #c4070c;
+  --color-signal-700: #9d0509;
+  --color-signal-800: #7a0407;
+
+  --shadow-lift: 0 30px 60px -28px rgb(7 7 8 / 0.35);
+  --shadow-card: 0 18px 40px -24px rgb(7 7 8 / 0.28);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bone-50 font-sans text-carbon-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-signal-600);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-500);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-10;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -0.005em;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em];
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-7 bg-current;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold leading-none transition duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-signal-600 text-white shadow-[0_14px_34px_-16px_rgb(227_11_16/0.9)] hover:bg-signal-500 active:bg-signal-700;
+  }
+
+  .btn-dark {
+    @apply bg-carbon-950 text-white hover:bg-carbon-800 active:bg-carbon-900;
+  }
+
+  .btn-outline-light {
+    @apply border border-white/25 bg-white/[0.03] text-white hover:border-white hover:bg-white hover:text-carbon-950;
+  }
+
+  .btn-outline-dark {
+    @apply border border-carbon-900/20 text-carbon-900 hover:border-carbon-900 hover:bg-carbon-900 hover:text-white;
+  }
+
+  .btn-sm {
+    @apply px-5 py-3 text-[13px];
+  }
+
+  .icon-tile {
+    @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-signal-600 text-white;
+  }
+
+  .icon-tile-dark {
+    @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-signal-400 ring-1 ring-white/10;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-signal-700 transition-colors hover:text-signal-500;
+  }
+
+  .text-link {
+    @apply underline decoration-signal-500 decoration-2 underline-offset-4 transition-colors hover:text-signal-700;
+  }
+
+  .checker {
+    background-image: conic-gradient(currentColor 25%, transparent 0 50%, currentColor 0 75%, transparent 0);
+    background-size: 14px 14px;
+  }
+
+  .card-lift {
+    @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift;
+  }
+
+  .prose-garage p {
+    @apply text-[15.5px] leading-7 text-carbon-700;
+  }
+
+  .prose-garage p + p {
+    @apply mt-4;
+  }
+
+  .prose-garage strong {
+    @apply font-semibold text-carbon-950;
+  }
+}
+
+/* Scroll reveals: only active once JS has run, so content is always visible without JS. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

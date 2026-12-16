@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import tires from '../assets/images/tires-stack.jpg';
+
+const bandenCards = [
+  {
+    icon: 'lucide:badge-euro',
+    title: 'Huismerkbanden',
+    text: 'Wij gebruiken kwalitatief goede, maar prijstechnisch gunstige huismerkbanden van onze leverancier.',
+  },
+  {
+    icon: 'lucide:award',
+    title: 'A-merken',
+    text: 'Toch liever een A-merk band? Dat is geen probleem, deze bestellen wij met hetzelfde gemak.',
+  },
+  {
+    icon: 'lucide:truck',
+    title: 'Snel in huis',
+    text: 'De meest gangbare maten zijn op voorraad. Moeten we bestellen? Dan worden de banden (mits voorradig bij de leverancier) dezelfde dag nog bezorgd.',
+  },
+];
+---
+
+<BaseLayout
+  title="Banden | Voertuigservice Pekela"
+  description="Alle maten en merken banden bij Voertuigservice Pekela: prijsgunstige huismerkbanden, A-merken en de meest gangbare maten op voorraad. Ook voor zomer- en winterbanden."
+>
+  <PageHero
+    eyebrow="Diensten"
+    title="Banden"
+    lead="Je kunt bij ons terecht voor alle maten en merken banden. De meest gangbare maten zijn op voorraad; moeten we bestellen, dan worden de banden (mits voorradig bij de leverancier) dezelfde dag nog bezorgd."
+  />
+
+  <section class="wrap py-16 sm:py-20 lg:py-28">
+    <div class="reveal max-w-2xl">
+      <p class="eyebrow text-signal-700">Voor elk budget</p>
+      <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+        De juiste band, <span class="text-signal-600">eerlijk geadviseerd.</span>
+      </h2>
+      <p class="mt-5 text-[15.5px] leading-7 text-carbon-600">
+        Van een voordelige huismerkband tot een A-merk: we bespreken graag wat het beste bij je auto en je gebruik past.
+      </p>
+    </div>
+
+    <div class="mt-11 grid gap-5 md:grid-cols-3">
+      {
+        bandenCards.map((card, index) => (
+          <article class="reveal relative flex flex-col overflow-hidden rounded-2xl border border-carbon-900/[0.07] bg-white p-7 shadow-card">
+            <span class="absolute right-6 top-5 font-display text-5xl font-extrabold leading-none text-carbon-900/[0.06]">
+              0{index + 1}
+            </span>
+            <span class="icon-tile">
+              <Icon name={card.icon} size={22} />
+            </span>
+            <h3 class="display mt-6 text-[2rem] leading-none">{card.title}</h3>
+            <p class="mt-3 text-[14.5px] leading-7 text-carbon-600">{card.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="border-y border-carbon-900/[0.06] bg-bone-100 py-16 sm:py-20 lg:py-24">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="reveal lg:col-span-6">
+        <div class="overflow-hidden rounded-[2rem] shadow-lift">
+          <Image
+            src={tires}
+            alt="Stapel autobanden in een werkplaats"
+            widths={[600, 900, 1200, 1600]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+      <div class="reveal lg:col-span-6">
+        <p class="eyebrow text-signal-700">Zomer, winter of het hele jaar door</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl">Lees meer over zomer- en winterbanden.</h2>
+        <p class="mt-5 max-w-lg text-[15.5px] leading-7 text-carbon-600">
+          Niet voor niets zijn er verschillende types banden. Zomerbanden, winterbanden en all-weather banden hebben elk
+          hun eigen eigenschappen. Ontdek welk type bij jouw rijomstandigheden past.
+        </p>
+        <a href="/banden/zomer-en-winterbanden/" class="btn btn-dark btn-sm mt-7">
+          Zomer- en winterbanden
+          <Icon name="lucide:arrow-right" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-14 sm:py-16">
+    <div class="reveal flex flex-col items-start justify-between gap-5 rounded-2xl border border-carbon-900/[0.08] bg-white p-7 shadow-card sm:flex-row sm:items-center">
+      <div class="flex items-center gap-4">
+        <span class="icon-tile">
+          <Icon name="lucide:circle-gauge" size={22} />
+        </span>
+        <div>
+          <h2 class="font-display text-[26px] font-bold uppercase leading-none tracking-wide text-carbon-950">Ook voor velgen en balanceren</h2>
+          <p class="mt-2 text-sm leading-6 text-carbon-600">Bekijk alle werkzaamheden die we aan je voertuig uitvoeren.</p>
+        </div>
+      </div>
+      <a href="/wat-doen-wij/" class="btn btn-outline-dark btn-sm shrink-0">
+        Wat doen wij?
+        <Icon name="lucide:arrow-right" size={15} />
+      </a>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Nieuwe banden nodig?"
+    title="Welke maat of welk merk heb je nodig?"
+    lead="Bel ons of kom langs; we helpen je graag verder met eerlijk advies over de juiste banden."
+  />
+</BaseLayout>

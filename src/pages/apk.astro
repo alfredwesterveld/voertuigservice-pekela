@@ -1,0 +1,129 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="APK | Voertuigservice Pekela"
+  description="APK bij Voertuigservice Pekela in Oude Pekela. Lees wat de Algemene Periodieke Keuring inhoudt, wanneer je voertuig gekeurd moet worden en waarom regelmatig onderhoud belangrijk blijft."
+>
+  <PageHero
+    eyebrow="Diensten"
+    title="APK"
+    lead="De Algemene Periodieke Keuring (APK) is een in Europa wettelijk verplichte keuring ter bevordering van de verkeersveiligheid en ter bescherming van het milieu."
+  />
+
+  <section class="wrap py-16 sm:py-20 lg:py-28">
+    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-7">
+        <p class="eyebrow text-signal-700">Goed om te weten</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          APK: een <span class="text-signal-600">momentopname.</span>
+        </h2>
+
+        <div class="mt-9 grid gap-4">
+          <article class="rounded-2xl border border-carbon-900/[0.07] bg-white p-6 shadow-card sm:p-7">
+            <div class="flex items-start gap-4">
+              <span class="icon-tile h-11 w-11 rounded-xl">
+                <Icon name="lucide:shield-check" size={20} />
+              </span>
+              <div>
+                <h3 class="font-display text-[28px] font-bold uppercase leading-none tracking-wide text-carbon-950">
+                  Wat is de APK?
+                </h3>
+                <p class="mt-3 text-[15px] leading-7 text-carbon-600">
+                  De Algemene Periodieke Keuring (APK) is een in Europa wettelijk verplichte keuring ter bevordering van
+                  de verkeersveiligheid en ter bescherming van het milieu.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border border-carbon-900/[0.07] bg-white p-6 shadow-card sm:p-7">
+            <div class="flex items-start gap-4">
+              <span class="icon-tile h-11 w-11 rounded-xl">
+                <Icon name="lucide:calendar-check" size={20} />
+              </span>
+              <div>
+                <h3 class="font-display text-[28px] font-bold uppercase leading-none tracking-wide text-carbon-950">
+                  Wanneer moet je voertuig gekeurd worden?
+                </h3>
+                <div class="mt-3 grid gap-3 text-[15px] leading-7 text-carbon-600">
+                  <p>
+                    In Nederland staat de keuringsplicht beschreven in de Wegenverkeerswet 1994 en daarvan afgeleide
+                    regelingen. Volgens deze regelgeving moet je je personenauto, bedrijfsauto, driewieler of aanhangwagen
+                    met een toegestane maximum massa van meer dan 3.500 kg jaarlijks of om de twee jaar laten keuren.
+                  </p>
+                  <p>
+                    Afhankelijk van het voertuig, de datum dat deze voor het eerst op de weg is toegelaten, én het soort
+                    brandstof, moet dat vanaf het derde of vierde levensjaar. Na deze eerste keuring vindt de
+                    eerstvolgende keuring plaats na één of twee jaar.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-2xl border-l-4 border-signal-600 bg-bone-100 p-6 sm:p-7">
+            <div class="flex items-start gap-4">
+              <span class="icon-tile h-11 w-11 rounded-xl">
+                <Icon name="lucide:info" size={20} />
+              </span>
+              <div>
+                <h3 class="font-display text-[28px] font-bold uppercase leading-none tracking-wide text-carbon-950">
+                  De APK is een momentopname
+                </h3>
+                <p class="mt-3 text-[15px] leading-7 text-carbon-600">
+                  De APK geeft geen garantie dat het voertuig de rest van het jaar veilig blijft om mee te rijden en dat
+                  je een jaar lang geen onderhoud hoeft te plegen. Regelmatige controle en onderhoud van je voertuig
+                  blijven dus belangrijk.
+                </p>
+                <p class="mt-3 text-xs text-carbon-500">Bron: www.rdw.nl</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside class="reveal lg:sticky lg:top-28 lg:col-span-5">
+        <div class="relative overflow-hidden rounded-[2rem] bg-carbon-950 p-7 text-white shadow-lift sm:p-9">
+          <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+            <div class="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-signal-600/25 blur-[90px]"></div>
+            <div class="checker absolute -bottom-4 right-4 h-32 w-44 rotate-[-8deg] text-white/[0.06]"></div>
+          </div>
+          <div class="relative">
+            <span class="icon-tile-dark">
+              <Icon name="lucide:shield-check" size={22} />
+            </span>
+            <h2 class="display mt-6 text-4xl leading-none">APK-afspraak maken?</h2>
+            <p class="mt-4 text-[15px] leading-7 text-white/60">
+              Bel ons voor een afspraak of stel je vraag. We vertellen je graag waar je aan toe bent.
+            </p>
+            <div class="mt-7 grid gap-3">
+              <a href={site.phone.href} class="btn btn-primary w-full">
+                <Icon name="lucide:phone" size={16} />
+                Bel {site.phone.display}
+              </a>
+              <a href={site.mobile.href} class="btn btn-outline-light w-full">
+                <Icon name="lucide:smartphone" size={16} />
+                B.g.g. {site.mobile.display}
+              </a>
+            </div>
+            <p class="mt-6 border-t border-white/10 pt-5 text-[13.5px] leading-6 text-white/65">
+              Ook voor onderhoud en reparaties aan alle merken kun je bij ons terecht.
+            </p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="APK nodig?"
+    title="Rij je binnenkort voor de keuring?"
+    lead="Plan op tijd een afspraak in. Bel ons of mail ons en we kijken samen naar een passend moment."
+  />
+</BaseLayout>

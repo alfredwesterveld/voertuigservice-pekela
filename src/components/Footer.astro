@@ -1,0 +1,107 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './Logo.astro';
+import { site, fullAddress } from '../data/site';
+
+const year = new Date().getFullYear();
+const footerServices = [
+  { href: '/wat-doen-wij/', label: 'Wat doen wij?' },
+  { href: '/grote-beurt/', label: 'Grote beurt' },
+  { href: '/kleine-beurt/', label: 'Kleine beurt' },
+  { href: '/banden/', label: 'Banden' },
+  { href: '/banden/zomer-en-winterbanden/', label: 'Zomer- en winterbanden' },
+  { href: '/apk/', label: 'APK' },
+  { href: '/ruitschade/', label: 'Ruitschade' },
+];
+---
+
+<footer class="relative overflow-hidden bg-carbon-950 text-white">
+  <div class="checker h-3 w-full text-white/10" aria-hidden="true"></div>
+
+  <div class="wrap grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+    <div class="lg:col-span-5">
+      <Logo />
+      <p class="mt-6 max-w-sm text-[15px] leading-7 text-white/55">
+        Onafhankelijke garage in Oude Pekela voor reparatie en onderhoud van alle merken voertuigen. Snelle service,
+        eerlijk advies en scherpe tarieven.
+      </p>
+      <div class="mt-7 flex items-center gap-3">
+        <a
+          href={site.facebook}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Voertuigservice Pekela op Facebook"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/65 transition hover:border-white hover:bg-white hover:text-carbon-950"
+        >
+          <Icon name="lucide:facebook" size={17} />
+        </a>
+        <a
+          href={`mailto:${site.email}?subject=${encodeURIComponent('Contact via website')}`}
+          aria-label="Mail Voertuigservice Pekela"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/65 transition hover:border-white hover:bg-white hover:text-carbon-950"
+        >
+          <Icon name="lucide:mail" size={17} />
+        </a>
+        <a
+          href={site.phone.href}
+          aria-label={`Bel ${site.phone.display}`}
+          class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/65 transition hover:border-white hover:bg-white hover:text-carbon-950"
+        >
+          <Icon name="lucide:phone" size={17} />
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">Diensten</h2>
+      <ul class="mt-5 grid gap-2.5 text-[14.5px]">
+        {
+          footerServices.map((item) => (
+            <li>
+              <a href={item.href} class="text-white/65 transition-colors hover:text-white">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lg:col-span-4">
+      <h2 class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">Contact</h2>
+      <ul class="mt-5 grid gap-4 text-[14.5px] leading-6">
+        <li class="flex gap-3">
+          <Icon name="lucide:map-pin" size={17} class="mt-1 shrink-0 text-signal-400" />
+          <a href={site.maps} target="_blank" rel="noopener noreferrer" class="text-white/65 transition-colors hover:text-white">
+            {site.address.street}<br />
+            {site.address.postalCode} {site.address.city}
+          </a>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="lucide:phone" size={17} class="mt-1 shrink-0 text-signal-400" />
+          <span class="text-white/65">
+            <a href={site.phone.href} class="transition-colors hover:text-white">{site.phone.display}</a><br />
+            <span class="text-white/60">B.g.g.</span>
+            <a href={site.mobile.href} class="transition-colors hover:text-white">{site.mobile.display}</a>
+          </span>
+        </li>
+        <li class="flex gap-3">
+          <Icon name="lucide:mail" size={17} class="mt-1 shrink-0 text-signal-400" />
+          <a
+            href={`mailto:${site.email}?subject=${encodeURIComponent('Contact via website')}`}
+            class="break-all text-white/65 transition-colors hover:text-white"
+          >
+            {site.email}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="wrap flex flex-col gap-2 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Voertuigservice Pekela · Wijzigingen en fouten voorbehouden</p>
+      <p>{fullAddress} · Oude Pekela</p>
+    </div>
+  </div>
+</footer>

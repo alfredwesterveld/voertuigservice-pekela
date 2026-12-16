@@ -1,0 +1,22 @@
+{
+  "name": "Voertuigservice Pekela",
+  "short_name": "Voertuigservice",
+  "description": "Onafhankelijke garage in Oude Pekela voor reparatie en onderhoud van alle merken voertuigen.",
+  "lang": "nl",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#070708",
+  "theme_color": "#070708",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

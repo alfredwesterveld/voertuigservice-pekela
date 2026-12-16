@@ -1,0 +1,10 @@
+# Permanent redirects from the old WebPlus URLs to the new routes.
+/index.html / 301
+/watdoenwij.html /wat-doen-wij/ 301
+/grotebeurt.html /grote-beurt/ 301
+/kleinebeurt.html /kleine-beurt/ 301
+/banden.html /banden/ 301
+/zomerwinterbanden.html /banden/zomer-en-winterbanden/ 301
+/apk.html /apk/ 301
+/ruitschade.html /ruitschade/ 301
+/contact.html /contact/ 301

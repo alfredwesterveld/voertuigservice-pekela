@@ -1,0 +1,41 @@
+---
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  crumb?: string;
+}
+const { eyebrow, title, lead, crumb } = Astro.props;
+const current = crumb ?? title;
+---
+
+<section class="relative isolate overflow-hidden bg-carbon-950 text-white">
+  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="absolute -right-24 -top-32 h-[26rem] w-[26rem] rounded-full bg-signal-600/20 blur-[120px]"></div>
+    <div class="checker absolute right-0 top-0 h-44 w-56 text-white/[0.055] [mask-image:linear-gradient(to_bottom_left,black,transparent)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_80%_15%,rgb(255_255_255/0.055),transparent_45%)]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+  </div>
+
+  <div class="wrap pb-14 pt-9 sm:pt-11 lg:pb-24 lg:pt-14">
+    <nav aria-label="Kruimelpad" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li>
+          <a href="/" class="transition-colors hover:text-white">Home</a>
+        </li>
+        <li aria-hidden="true">
+          <Icon name="lucide:chevron-right" size={13} />
+        </li>
+        <li class="text-white/75" aria-current="page">{current}</li>
+      </ol>
+    </nav>
+
+    <p class="eyebrow mt-10 text-signal-400 sm:mt-12">{eyebrow}</p>
+    <h1 class="display mt-5 max-w-4xl text-[3.25rem] leading-[0.9] sm:text-6xl lg:text-7xl xl:text-[5.4rem]">
+      {title}
+    </h1>
+    {lead && <p class="mt-6 max-w-2xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">{lead}</p>}
+  </div>
+</section>

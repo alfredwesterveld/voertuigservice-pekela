@@ -1,0 +1,26 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a href="/" class="group inline-flex shrink-0 items-center gap-3" aria-label="Voertuigservice Pekela — naar de homepagina">
+  <span
+    class="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[14px] bg-signal-600 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] transition-transform duration-300 group-hover:-rotate-3"
+    aria-hidden="true"
+  >
+    <span class="checker absolute inset-x-0 bottom-0 h-[11px] text-white/85"></span>
+    <span class="font-display -mt-1 text-[27px] font-extrabold italic leading-none tracking-tight text-white">VS</span>
+  </span>
+  <span class="flex flex-col leading-none">
+    <span class="font-display text-[26px] font-extrabold uppercase italic leading-[0.82] tracking-[0.01em] text-white sm:text-[29px]">
+      Voertuig<span class="text-signal-500">Service</span>
+    </span>
+    {!compact && (
+      <span class="mt-1.5 hidden text-[9px] font-semibold uppercase tracking-[0.27em] text-white/65 sm:block">
+        Pekela · Reparatie &amp; Onderhoud
+      </span>
+    )}
+  </span>
+</a>

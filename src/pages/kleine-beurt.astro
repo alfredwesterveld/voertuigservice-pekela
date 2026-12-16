@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PdfChecklist from '../components/PdfChecklist.astro';
+import oilChange from '../assets/images/oil-change.jpg';
+
+const checks = [
+  { icon: 'lucide:disc-3', label: 'Banden' },
+  { icon: 'lucide:wind', label: 'Uitlaat' },
+  { icon: 'lucide:battery-charging', label: 'Accu' },
+  { icon: 'lucide:waypoints', label: 'Schokdempers' },
+  { icon: 'lucide:circle-dot', label: 'Remmen' },
+  { icon: 'lucide:lightbulb', label: 'Lampen stellen' },
+  { icon: 'lucide:droplets', label: 'Vloeistoffen bijvullen' },
+  { icon: 'lucide:refresh-cw', label: 'Olie verversen' },
+  { icon: 'lucide:filter', label: 'Oliefilter vervangen' },
+];
+---
+
+<BaseLayout
+  title="Kleine beurt | Voertuigservice Pekela"
+  description="Kleine beurt bij Voertuigservice Pekela: controle van de vitale functies van je auto, lampen stellen, vloeistoffen bijvullen en olie en oliefilter verversen."
+>
+  <PageHero
+    eyebrow="Diensten"
+    title="Kleine beurt"
+    lead="Bij een kleine beurt worden de vitale functies van de auto gecontroleerd, zoals banden, uitlaat, accu, schokdempers en remmen."
+  />
+
+  <section class="wrap py-16 sm:py-20 lg:py-28">
+    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-7">
+        <p class="eyebrow text-signal-700">Periodiek onderhoud</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          De vitale functies, <span class="text-signal-600">even nagelopen.</span>
+        </h2>
+        <div class="prose-garage mt-6 max-w-2xl">
+          <p>
+            Bij een kleine beurt worden de vitale functies van de auto gecontroleerd, zoals banden, uitlaat, accu,
+            schokdempers en remmen. De lampen worden indien nodig gesteld en vloeistoffen worden bijgevuld.
+          </p>
+          <p>
+            Ook de olie wordt ververst en het oliefilter wordt vervangen. Zo blijft je auto in goede conditie en merk je
+            kleine aandachtspunten op tijd op.
+          </p>
+        </div>
+
+        <ul class="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Wat er tijdens een kleine beurt gebeurt">
+          {
+            checks.map((item) => (
+              <li class="flex items-center gap-3 rounded-xl border border-carbon-900/[0.07] bg-white px-4 py-3.5 text-[14px] font-medium text-carbon-800 shadow-card">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-signal-600/10 text-signal-700">
+                  <Icon name={item.icon} size={17} />
+                </span>
+                {item.label}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="reveal lg:col-span-5">
+        <div class="relative overflow-hidden rounded-[2rem] shadow-lift">
+          <Image
+            src={oilChange}
+            alt="Verse olie wordt in de motor van een auto gegoten"
+            widths={[500, 800, 1100]}
+            sizes="(min-width: 1024px) 38vw, 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon-950/80 via-transparent to-transparent" aria-hidden="true"></div>
+          <div class="absolute bottom-6 left-6 right-6">
+            <p class="font-display text-3xl font-bold uppercase leading-none text-white">Olie &amp; filter ververst</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-carbon-900/[0.06] bg-bone-100 py-16 sm:py-20 lg:py-24">
+    <div class="wrap">
+      <div class="reveal mb-9 max-w-2xl">
+        <p class="eyebrow text-signal-700">Checklist</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl">Wil je zien wat er wordt gecontroleerd?</h2>
+        <p class="mt-4 text-[15.5px] leading-7 text-carbon-600">
+          Download de checklist van de kleine beurt als pdf en bekijk precies welke punten er langskomen.
+        </p>
+      </div>
+      <PdfChecklist
+        title="Checklist kleine beurt"
+        text="De volledige controlelijst voor de kleine beurt, overzichtelijk op één pdf."
+        href="/downloads/kleine-beurt-checklist.pdf"
+      />
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/grote-beurt/" class="btn btn-outline-dark btn-sm">
+          Bekijk de grote beurt
+          <Icon name="lucide:arrow-right" size={15} />
+        </a>
+        <a href="/wat-doen-wij/" class="btn btn-outline-dark btn-sm">Alle werkzaamheden</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Kleine beurt plannen?"
+    title="Houd je auto in topconditie."
+    lead="Bel ons voor een afspraak of stel je vraag. We vertellen je graag wat er voor jouw auto nodig is."
+  />
+</BaseLayout>

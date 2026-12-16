@@ -1,0 +1,312 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, services, workshopItems } from '../data/site';
+import hero from '../assets/images/hero-garage.jpg';
+import workshop from '../assets/images/workshop-mechanic.jpg';
+
+const features = [
+  {
+    icon: 'lucide:badge-check',
+    title: 'Alle merken',
+    text: 'Onderhoud en reparatie ongeacht merk en bouwjaar.',
+  },
+  {
+    icon: 'lucide:scan-line',
+    title: 'Diagnosecomputer',
+    text: 'Storingen uitlezen; daarvoor hoef je niet naar de dealer.',
+  },
+  {
+    icon: 'lucide:key-round',
+    title: 'Ophalen & brengen',
+    text: 'In overleg halen wij je auto op, bijvoorbeeld van je werk.',
+  },
+  {
+    icon: 'lucide:clock',
+    title: 'Avondservice',
+    text: 'Je kunt je auto ook ’s avonds brengen of halen.',
+  },
+];
+---
+
+<BaseLayout
+  title="Voertuigservice Pekela | Reparatie & onderhoud voor élk voertuig"
+  description="Onafhankelijke garage in Oude Pekela. Reparatie en onderhoud voor alle merken auto’s, bedrijfsauto’s, campers, aanhangers en motoren. Bel 0597-676264."
+>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-carbon-950 text-white">
+    <div class="absolute inset-0 -z-20">
+      <Image
+        src={hero}
+        alt=""
+        widths={[640, 960, 1280, 1600, 2000, 2400]}
+        sizes="100vw"
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[68%_center] opacity-80"
+      />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-carbon-950 via-carbon-950/85 to-carbon-950/10" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-carbon-950 via-transparent to-carbon-950/50" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute right-0 top-0 -z-10 h-40 w-56 text-white/[0.05] checker" aria-hidden="true"></div>
+
+    <div class="wrap relative pb-36 pt-16 sm:pt-20 lg:pb-48 lg:pt-28">
+      <p class="eyebrow text-signal-400">Onafhankelijke garage · Oude Pekela</p>
+      <h1 class="display mt-6 max-w-3xl text-[3.5rem] leading-[0.88] sm:text-7xl lg:text-8xl xl:text-[6.9rem]">
+        Reparatie &amp; onderhoud <span class="text-signal-500">voor élk voertuig.</span>
+      </h1>
+      <p class="mt-7 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+        Van auto en bedrijfsauto tot camper, aanhanger en motor: bij Voertuigservice Pekela ben je aan het juiste adres
+        voor alle reparaties en onderhoud. Snelle service, eerlijk advies en scherpe tarieven.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a href={site.phone.href} class="btn btn-primary">
+          <Icon name="lucide:phone" size={16} />
+          Bel {site.phone.display}
+        </a>
+        <a href="#diensten" class="btn btn-outline-light">
+          Bekijk onze diensten
+          <Icon name="lucide:arrow-down" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature strip -->
+  <section class="relative z-10 -mt-20 lg:-mt-24" aria-label="Waarom Voertuigservice Pekela">
+    <div class="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        features.map((feature) => (
+          <div class="reveal flex gap-4 rounded-2xl border border-carbon-900/[0.06] bg-white p-5 shadow-card">
+            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal-600 text-white">
+              <Icon name={feature.icon} size={20} />
+            </span>
+            <div>
+              <h2 class="font-display text-[22px] font-bold uppercase leading-none tracking-wide text-carbon-950">
+                {feature.title}
+              </h2>
+              <p class="mt-2 text-[13.5px] leading-6 text-carbon-600">{feature.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section class="wrap py-20 sm:py-24 lg:py-32">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-10">
+      <div class="reveal lg:col-span-6">
+        <p class="eyebrow text-signal-700">Welkom</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem]">
+          Alles voor je voertuig, <span class="text-signal-600">onder één dak.</span>
+        </h2>
+      </div>
+      <div class="reveal lg:col-span-6 lg:pt-11">
+        <div class="prose-garage">
+          <p>
+            Op deze site informeren wij je over de mogelijkheden om je auto, motor, boot of ander voertuig door ons te
+            laten onderhouden en/of repareren.
+          </p>
+          <p>
+            Wij zijn het juiste adres voor alle reparaties en onderhoud, gecombineerd met een snelle service en eerlijke
+            adviezen tegen scherpe tarieven.
+          </p>
+        </div>
+        <div class="mt-8 rounded-2xl border-l-4 border-signal-600 bg-bone-100 p-6">
+          <p class="font-display text-2xl font-bold uppercase leading-[1.05] text-carbon-950 sm:text-[1.75rem]">
+            Wat kunnen wij voor je doen? <span class="text-signal-600">In principe alles!</span>
+          </p>
+          <p class="mt-2 text-sm leading-6 text-carbon-600">Twijfel dus niet en neem gerust contact met ons op.</p>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="/wat-doen-wij/" class="btn btn-dark btn-sm">
+            Wat doen wij?
+            <Icon name="lucide:arrow-right" size={15} />
+          </a>
+          <a href="/contact/" class="btn btn-outline-dark btn-sm">Neem contact op</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="diensten" class="scroll-mt-24 border-y border-carbon-900/[0.06] bg-bone-100 py-20 sm:py-24 lg:py-28">
+    <div class="wrap">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="reveal">
+          <p class="eyebrow text-signal-700">Diensten</p>
+          <h2 class="display mt-5 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">Waarmee kunnen we je helpen?</h2>
+        </div>
+        <a href="/wat-doen-wij/" class="link-arrow reveal shrink-0">
+          Alle werkzaamheden
+          <Icon name="lucide:arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {
+          services.map((service) => (
+            <article class="reveal group relative flex flex-col rounded-2xl border border-carbon-900/[0.07] bg-bone-50 p-7 transition duration-300 hover:-translate-y-1 hover:border-signal-600/30 hover:bg-white hover:shadow-lift focus-within:ring-2 focus-within:ring-signal-500">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile transition-colors duration-300 group-hover:bg-carbon-950">
+                  <Icon name={service.icon} size={22} />
+                </span>
+                <span class="font-display text-5xl font-extrabold leading-none text-carbon-900/[0.08] transition-colors duration-300 group-hover:text-signal-600/25">
+                  {service.num}
+                </span>
+              </div>
+              <h3 class="display mt-7 text-[2rem] leading-none">
+                <a href={service.href} class="after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+                  {service.title}
+                </a>
+              </h3>
+              <p class="mt-3 flex-1 text-[14.5px] leading-6 text-carbon-600">{service.blurb}</p>
+              <span class="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-carbon-950 transition-colors duration-300 group-hover:text-signal-700">
+                {service.linkLabel}
+                <Icon name="lucide:arrow-right" size={15} class="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach split -->
+  <section class="wrap py-20 sm:py-24 lg:py-32">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal relative mb-8 lg:col-span-6 lg:mb-0">
+        <div class="relative overflow-hidden rounded-[2rem]">
+          <Image
+            src={workshop}
+            alt="Monteur controleert de motorruimte van een auto in de werkplaats"
+            widths={[600, 900, 1200, 1600]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon-950/65 via-transparent to-transparent" aria-hidden="true"></div>
+        </div>
+        <div class="absolute -bottom-7 left-5 right-5 rounded-2xl bg-carbon-950 p-5 text-white shadow-lift sm:left-8 sm:right-auto sm:w-[19rem]">
+          <div class="flex items-center gap-3.5">
+            <span class="icon-tile">
+              <Icon name="lucide:scan-line" size={21} />
+            </span>
+            <div>
+              <p class="font-display text-[22px] font-bold uppercase leading-none tracking-wide">Diagnosecomputer</p>
+              <p class="mt-1.5 text-xs text-white/55">Storingen uitlezen zonder dealer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-6">
+        <p class="eyebrow text-signal-700">Onze aanpak</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          Eerst goed kijken. <span class="text-signal-600">Dan pas sleutelen.</span>
+        </h2>
+        <div class="prose-garage mt-6">
+          <p>
+            Wij onderhouden alle voertuigen, ongeacht merk en bouwjaar. Naast auto’s kun je natuurlijk ook bij ons
+            terecht met bedrijfsauto’s, campers, aanhangers en motoren.
+          </p>
+          <p>
+            Wij maken gebruik van een <strong>zeer uitgebreide diagnosecomputer</strong>, waardoor wij storingen kunnen
+            uitlezen. Hier hoef je niet voor naar de dealer!
+          </p>
+        </div>
+
+        <ul class="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {
+            workshopItems.map((item) => (
+              <li class="flex items-center gap-3 text-[14.5px] font-medium text-carbon-800">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal-600/10 text-signal-700">
+                  <Icon name={item.icon} size={15} />
+                </span>
+                {item.href ? (
+                  <a href={item.href} class="text-link">
+                    {item.label}
+                  </a>
+                ) : (
+                  <span>{item.label}</span>
+                )}
+              </li>
+            ))
+          }
+          <li class="flex items-center gap-3 text-[14.5px] font-medium text-carbon-800">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal-600/10 text-signal-700">
+              <Icon name="lucide:check" size={15} />
+            </span>
+            <span>En alle andere reparaties en onderhoud</span>
+          </li>
+        </ul>
+
+        <a href="/wat-doen-wij/" class="btn btn-dark btn-sm mt-8">
+          Bekijk alle werkzaamheden
+          <Icon name="lucide:arrow-right" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service -->
+  <section class="relative isolate overflow-hidden bg-carbon-950 py-20 text-white sm:py-24 lg:py-28">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-signal-600/20 blur-[120px]"></div>
+      <div class="checker absolute right-0 top-0 h-48 w-64 text-white/[0.05] [mask-image:linear-gradient(to_bottom_left,black,transparent)]"></div>
+    </div>
+
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <p class="eyebrow text-signal-400">Onze service</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          Service die je bij een garage niet altijd meer vindt.
+        </h2>
+        <p class="mt-6 max-w-md text-base leading-7 text-white/60">
+          Bij ons draait het niet alleen om sleutelen. We denken graag met je mee, zodat onderhoud past bij jouw dag.
+        </p>
+      </div>
+
+      <div class="grid gap-4 lg:col-span-7">
+        <article class="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+            <span class="icon-tile-dark">
+              <Icon name="lucide:clock" size={22} />
+            </span>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signal-400">01 · Avondservice</p>
+              <h3 class="display mt-2 text-3xl">Breng of haal ’s avonds</h3>
+              <p class="mt-3 text-[15px] leading-7 text-white/60">
+                Je kunt ook ’s avonds de auto brengen of halen, wanneer het jou het beste uitkomt.
+              </p>
+            </div>
+          </div>
+        </article>
+        <article class="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+            <span class="icon-tile-dark">
+              <Icon name="lucide:key-round" size={22} />
+            </span>
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signal-400">02 · Ophalen &amp; brengen</p>
+              <h3 class="display mt-2 text-3xl">Wij halen je auto op</h3>
+              <p class="mt-3 text-[15px] leading-7 text-white/60">
+                In overleg halen wij de auto op, bijvoorbeeld op je werk. Aan het einde van de werkdag staat de auto weer
+                klaar!
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
